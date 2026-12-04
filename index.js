@@ -6,7 +6,10 @@ const app = express();
 
 
 
- mongoose.connect("mongodb+srv://projec:umer123@cluster0.qxbrg.mongodb.net/project", {useCreateIndex:true, useNewUrlParser: true, useUnifiedTopology: true, useFindAndModify: true  })
+// Set MONGODB_URI in your environment (see .env.example). Never commit credentials.
+const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/project";
+
+mongoose.connect(mongoUri, {useCreateIndex:true, useNewUrlParser: true, useUnifiedTopology: true, useFindAndModify: true  })
  .then(() => console.log("connected to the database."))
  .catch(err => console.log(`Error:   ${err}`));
 
